@@ -1,0 +1,84 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0f;
+  --ink: #eceae6;
+  --soft: #b3b2b0;
+  --line: #2a2c32;
+  --blood: #c4161c;
+  --blood-hover: #dd2329;
+  --title: "League Gothic", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --gutter: max(5vw, 20px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Work Sans", system-ui, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+h1, h2 { margin: 0; font-family: var(--title); font-weight: 400; line-height: 1; text-wrap: balance; }
+p { margin: 0; }
+
+/* Header and footer */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px var(--gutter); }
+.top img { width: 54px; }
+.top nav { display: flex; gap: 8px 28px; }
+.top nav a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.top nav a { text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--blood); text-decoration-thickness: 3px; }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 28px var(--gutter); color: var(--soft); font-size: 15px; }
+footer div { display: flex; flex-wrap: wrap; gap: 0 24px; }
+footer a:hover { color: var(--ink); }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+.play { display: inline-flex; align-items: center; min-height: 50px; padding: 10px 24px; background: var(--blood); color: #fff; font-weight: 600; text-decoration: none; border-radius: 3px; }
+.play:hover { background: var(--blood-hover); }
+.more { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Home: two posters */
+.posters { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.poster { position: relative; display: flex; align-items: flex-end; min-height: max(560px, calc(100svh - 190px)); overflow: hidden; }
+/* The picture ends above the text, so the creature and the witch stay visible */
+.poster > img { position: absolute; inset: 0 0 auto; width: 100%; height: calc(100% - 210px); object-fit: cover; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+.poster div.text { position: relative; z-index: 1; padding: 0 var(--gutter) 40px; max-width: 620px; }
+.poster h2 { font-size: clamp(56px, 7vw, 104px); }
+.poster p { margin-top: 12px; max-width: 42ch; }
+
+/* Game pages */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: min(76svh, 780px); overflow: hidden; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #0b0c0f 2%, #0b0c0fcc 30%, transparent 75%); }
+.hero div.text { position: relative; z-index: 1; padding: 120px var(--gutter) 44px; }
+.hero h1 { font-size: clamp(64px, 10vw, 144px); }
+.hero h1 img { width: min(520px, 80vw); }
+.hero p { margin-top: 14px; max-width: 46ch; font-size: 19px; }
+
+.about { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px clamp(40px, 8vw, 120px); padding: clamp(48px, 7vw, 96px) var(--gutter); }
+.about h2, .shots h2 { font-size: clamp(38px, 4.4vw, 60px); }
+.about p { margin-top: 18px; max-width: 62ch; color: #d3d1cd; }
+.about ul { margin: 0; padding: 0; list-style: none; align-self: start; }
+.about li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.about li:first-child { border-top: 1px solid var(--line); }
+
+.shots { padding: 0 var(--gutter) clamp(48px, 7vw, 96px); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 28px; }
+figure { margin: 0; }
+figure:first-child, figure:last-child:nth-child(even) { grid-column: 1 / -1; }
+figure a { display: block; }
+figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; }
+
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px; padding: 44px var(--gutter); background: #230709; }
+.end h2 { font-size: clamp(38px, 4.4vw, 60px); }
+.end .actions { margin: 0 0 0 auto; }
+.end img { width: 112px; border-radius: 20px; }
+
+@media (max-width: 760px) {
+  .posters, .about, .grid { grid-template-columns: minmax(0, 1fr); }
+  .poster { min-height: 600px; }
+  .poster > img { height: 350px; }
+  .poster div.text { padding-bottom: 32px; }
+  .top nav { gap: 18px; font-size: 16px; }
+  .end .actions { margin-left: 0; }
+}
