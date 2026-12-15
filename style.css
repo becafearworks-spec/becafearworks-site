@@ -30,6 +30,19 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 footer div { display: flex; flex-wrap: wrap; gap: 0 24px; }
 footer a:hover { color: var(--ink); }
 
+/* Language menu */
+.top nav { align-items: center; }
+#lang { min-height: 44px; padding: 0 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 16px; cursor: pointer; }
+#lang:hover { border-color: var(--soft); }
+#lang:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* League Gothic has no Cyrillic or Japanese letters */
+:lang(ru) { --title: "Oswald", "Arial Narrow", sans-serif; }
+:lang(ja) { --title: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+:lang(ru) .about h2, :lang(ru) .shots h2, :lang(ru) .end h2,
+:lang(ja) .about h2, :lang(ja) .shots h2, :lang(ja) .end h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.2; font-weight: 700; }
+:lang(ru) .poster h2, :lang(ru) .hero h1, :lang(ja) .poster h2, :lang(ja) .hero h1 { font-family: "League Gothic", "Arial Narrow", sans-serif; }
+
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
 .play { display: inline-flex; align-items: center; min-height: 50px; padding: 10px 24px; background: var(--blood); color: #fff; font-weight: 600; text-decoration: none; border-radius: 3px; }
@@ -79,6 +92,8 @@ figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; }
   .poster { min-height: 600px; }
   .poster > img { height: 350px; }
   .poster div.text { padding-bottom: 32px; }
-  .top nav { gap: 18px; font-size: 16px; }
+  .top { gap: 14px; }
+  .top nav { gap: 14px; font-size: 16px; }
+  #lang { width: 60px; }
   .end .actions { margin-left: 0; }
 }
