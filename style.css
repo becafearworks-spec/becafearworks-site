@@ -39,8 +39,8 @@ footer a:hover { color: var(--ink); }
 /* League Gothic has no Cyrillic or Japanese letters */
 :lang(ru) { --title: "Oswald", "Arial Narrow", sans-serif; }
 :lang(ja) { --title: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif; }
-:lang(ru) .about h2, :lang(ru) .shots h2, :lang(ru) .end h2,
-:lang(ja) .about h2, :lang(ja) .shots h2, :lang(ja) .end h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.2; font-weight: 700; }
+:lang(ru) .about h2, :lang(ru) .trailer h2, :lang(ru) .shots h2, :lang(ru) .end h2,
+:lang(ja) .about h2, :lang(ja) .trailer h2, :lang(ja) .shots h2, :lang(ja) .end h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.2; font-weight: 700; }
 :lang(ru) .poster h2, :lang(ru) .hero h1, :lang(ja) .poster h2, :lang(ja) .hero h1 { font-family: "League Gothic", "Arial Narrow", sans-serif; }
 
 /* Buttons */
@@ -66,6 +66,10 @@ footer a:hover { color: var(--ink); }
 .hero h1 { font-size: clamp(64px, 10vw, 144px); }
 .hero h1 img { width: min(520px, 80vw); }
 .hero p { margin-top: 14px; max-width: 46ch; font-size: 19px; }
+
+.trailer { padding: clamp(40px, 5vw, 72px) var(--gutter) 0; }
+.trailer h2 { font-size: clamp(38px, 4.4vw, 60px); }
+.trailer iframe { display: block; width: min(100%, 1200px); aspect-ratio: 16 / 9; margin-top: 28px; border: 0; background: #000; }
 
 .about { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px clamp(40px, 8vw, 120px); padding: clamp(48px, 7vw, 96px) var(--gutter); }
 .about h2, .shots h2 { font-size: clamp(38px, 4.4vw, 60px); }
